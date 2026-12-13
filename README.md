@@ -54,8 +54,7 @@ pnpm install
 pnpm storybook        # the catalog, http://localhost:6006 (theme switch in the toolbar)
 pnpm check            # tokens, docs, types, lint, tests (with accessibility checks), Code Connect
 pnpm build            # dist/
-pnpm example:dashboard  # Inventory dashboard example app (Figma 29:3363), http://localhost:5180
-pnpm example:store      # Store home page example (Figma 29:3390), http://localhost:5181
+pnpm example:dashboard  # example app: Inventory at /, Shwe Mart store at /store, http://localhost:5180
 ```
 
 | Path | What |
@@ -64,8 +63,8 @@ pnpm example:store      # Store home page example (Figma 29:3390), http://localh
 | `scripts/build-tokens.ts` | Turns the snapshot into `src/styles/generated/*.css` |
 | `src/components/<name>/` | Component, stories, tests, Code Connect template |
 | `src/icons/` | Curated icon set (`<Icon name="…" />`) |
-| `examples/inventory-dashboard/` | Full dashboard screen built only from library components |
-| `examples/store-home/` | Storefront home page built only from library components |
+| `examples/inventory-dashboard/` | Example app built only from library components: Inventory back office at `/`, Shwe Mart store at `/store` (`src/store/`) |
+| `wrangler.jsonc` | Cloudflare Worker `storehome` that serves the example app |
 | `docs/` | Figma audit/fixes, theme mapping table, comparison screenshots |
 | `PLAN.md` | The build plan and decisions |
 

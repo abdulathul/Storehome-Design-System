@@ -5,7 +5,8 @@ import { useCart } from "./cart";
 import { AnnouncementBar, StoreHeader } from "./components/StoreHeader";
 import { StoreFooter } from "./components/StoreSections";
 import { OrderSummary, OrderTimeline, PaymentOptions, PAYMENT_METHODS, type PaymentMethod } from "./components/CheckoutParts";
-import { formatKs } from "./lib/format";
+import { formatKs } from "../lib/format";
+import { STORE_CHECKOUT_URL, STORE_URL } from "../../../shared/links";
 
 export interface CheckoutDetails {
   name: string;
@@ -99,7 +100,7 @@ export function CheckoutPage({ data, onSearch, placeOrder = submitOrder }: Check
   return (
     <div className="flex min-h-dvh flex-col bg-muted text-foreground">
       {data.announcement ? <AnnouncementBar>{data.announcement}</AnnouncementBar> : null}
-      <StoreHeader storeName={data.storeName} nav={data.nav} cartCount={cart.count} cartHref="/checkout" onSearch={onSearch} />
+      <StoreHeader storeName={data.storeName} nav={data.nav} cartCount={cart.count} cartHref={STORE_CHECKOUT_URL} onSearch={onSearch} />
 
       <main id="main" className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col items-start gap-6 p-4 md:p-6 lg:flex-row">
         <Card className="w-full min-w-0 flex-1 gap-5 p-6 shadow-none">
@@ -115,7 +116,7 @@ export function CheckoutPage({ data, onSearch, placeOrder = submitOrder }: Check
               <h2 className="type-heading-h4 text-foreground">Order status</h2>
               <OrderTimeline current={0} />
               <Button variant="outline" asChild className="self-start">
-                <a href="/">Continue shopping</a>
+                <a href={STORE_URL}>Continue shopping</a>
               </Button>
             </>
           ) : (

@@ -3,8 +3,8 @@
  * the UI only depends on these types.
  */
 import type { IconName } from "@betterone/ui/icons";
-import { catalog, groupCounts, type CatalogItem } from "../../../shared/catalog";
-import { INVENTORY_URL } from "../../../shared/links";
+import { catalog, groupCounts, type CatalogItem } from "../../../../shared/catalog";
+import { INVENTORY_URL, STORE_URL } from "../../../../shared/links";
 
 export interface NavLink {
   label: string;
@@ -64,10 +64,10 @@ export const storeHomeData: StoreHomeData = {
   companyName: "Shwe Retail Co., Ltd.",
   announcement: "Free delivery in Yangon on orders over 30,000 Ks",
   nav: [
-    { label: "Shop", href: "/shop" },
-    { label: "Categories", href: "/categories" },
-    { label: "Offers", href: "/offers" },
-    { label: "Delivery", href: "/delivery" },
+    { label: "Shop", href: `${STORE_URL}/shop` },
+    { label: "Categories", href: `${STORE_URL}/categories` },
+    { label: "Offers", href: `${STORE_URL}/offers` },
+    { label: "Delivery", href: `${STORE_URL}/delivery` },
     { label: "Staff", href: INVENTORY_URL, locked: true },
   ],
   hero: {
@@ -75,8 +75,8 @@ export const storeHomeData: StoreHomeData = {
     eyebrow: "Fresh bakery every morning",
     title: "Everyday groceries, delivered fresh",
     text: "Shop drinks, bakery, groceries and household essentials from Shwe Mart with fast city delivery.",
-    primary: { label: "Shop now", href: "/shop" },
-    secondary: { label: "View offers", href: "/offers" },
+    primary: { label: "Shop now", href: `${STORE_URL}/shop` },
+    secondary: { label: "View offers", href: `${STORE_URL}/offers` },
   },
   features: [
     { icon: "truck", title: "Fast delivery", text: "Same-day delivery across the city." },

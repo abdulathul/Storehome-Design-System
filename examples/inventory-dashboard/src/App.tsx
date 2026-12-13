@@ -5,6 +5,8 @@ import { DashboardPage, type DashboardState } from "./DashboardPage";
 import { ItemsPage, itemDetailHref } from "./ItemsPage";
 import { PosPage } from "./PosPage";
 import { WebsitePage } from "./WebsitePage";
+import { StoreApp } from "./store/StoreApp";
+import { isStorePath } from "../../shared/links";
 import { fetchDashboard, type StockItem } from "./data/dashboard";
 import type { ItemAction } from "./components/StockTableCard";
 import type { ItemEdit } from "./components/ItemDetailSheet";
@@ -37,8 +39,10 @@ const saveItem = (edit: ItemEdit) => new Promise<ItemEdit>((resolve) => setTimeo
 const readOpenSku = () => new URLSearchParams(window.location.search).get("item");
 
 /**
- * Picks the page from the URL. Links are plain `<a href>`s, so this works with any server that
- * returns index.html for every path (Vite does in dev). Swap in your router of choice later.
+ * Picks the page from the URL: the Shwe Mart store under `/store`, the Inventory back office
+ * everywhere else. Links are plain `<a href>`s, so this works with any server that returns
+ * index.html for every path (Vite in dev, Cloudflare's single-page-app mode in production).
+ * Swap in your router of choice later.
  */
 export function App() {
   const state = useDashboard();
@@ -89,7 +93,9 @@ export function App() {
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
-        {path === "/orders" || path === "/orders/checkout" ? (
+        {isStorePath(path) ? (
+          <StoreApp path={path} />
+        ) : path === "/orders" || path === "/orders/checkout" ? (
           <PosPage
             items={items}
             onStockSold={(lines) =>

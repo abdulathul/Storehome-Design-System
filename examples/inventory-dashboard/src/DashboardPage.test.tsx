@@ -101,10 +101,10 @@ describe("Inventory dashboard", () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     renderPage();
     const nav = screen.getByRole("navigation", { name: "Main" });
-    expect(within(nav).getByRole("link", { name: /View store/ })).toHaveAttribute("href", "http://localhost:5181");
+    expect(within(nav).getByRole("link", { name: /View store/ })).toHaveAttribute("href", "/store");
     await user.click(screen.getByRole("button", { name: "Actions for Iced Milk Tea" }));
     await user.click(await screen.findByRole("menuitem", { name: "View in store" }));
-    expect(open).toHaveBeenCalledWith("http://localhost:5181/product/iced-milk-tea", "_blank", "noopener,noreferrer");
+    expect(open).toHaveBeenCalledWith("/store/product/iced-milk-tea", "_blank", "noopener,noreferrer");
   });
 
   it("pageRange keeps first, last and neighbours", () => {

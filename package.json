@@ -41,8 +41,6 @@
     "build-storybook": "storybook build",
     "example:dashboard": "vite --config examples/inventory-dashboard/vite.config.ts",
     "example:dashboard:build": "vite build --config examples/inventory-dashboard/vite.config.ts",
-    "example:store": "vite --config examples/store-home/vite.config.ts",
-    "example:store:build": "vite build --config examples/store-home/vite.config.ts",
     "build": "vite build && tsx scripts/postbuild.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -56,7 +54,7 @@
     "docs:agents": "tsx scripts/sync-agent-docs.ts",
     "docs:agents:check": "tsx scripts/sync-agent-docs.ts --check",
     "check": "pnpm tokens:check && pnpm docs:agents:check && pnpm typecheck && pnpm lint && pnpm test && pnpm figma:parse",
-    "deploy:store": "wrangler deploy"
+    "deploy": "wrangler deploy"
   },
   "peerDependencies": {
     "react": ">=18.2.0",

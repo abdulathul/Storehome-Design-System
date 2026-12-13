@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { Badge, Button, Card, cn, toast } from "@betterone/ui";
 import { Icon } from "@betterone/ui/icons";
 import { type Category, type Feature, type Product, type Promo, type StoreHomeData } from "../data/store";
-import { stockStatus } from "../../../shared/catalog";
-import { FeedbackButton } from "../../../shared/feedback";
-import { formatKs } from "../lib/format";
+import { stockStatus } from "../../../../shared/catalog";
+import { FeedbackButton } from "../../../../shared/feedback";
+import { formatKs } from "../../lib/format";
+import { STORE_URL, storeProductUrl } from "../../../../shared/links";
 
 /*
  * Storefront building blocks from the Figma Store app (Organisms/Hero, Molecules/Feature Tile,
@@ -89,7 +90,7 @@ const cardLink = [
 
 export function CategoryCard({ category }: { category: Category }) {
   return (
-    <a href={`/category/${category.slug}`} className={cardLink}>
+    <a href={`${STORE_URL}/category/${category.slug}`} className={cardLink}>
       <ImageSlot src={category.image} className="h-31 border-b border-border" />
       <span className="flex flex-col p-3">
         <span className="type-label-semibold text-foreground">{category.name}</span>
@@ -112,7 +113,7 @@ function StockBadge({ product }: { product: Product }) {
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = stockStatus(product) === "out-of-stock";
   return (
-    <a href={`/product/${product.slug}`} className={cn(cardLink, "shadow-xs")}>
+    <a href={storeProductUrl(product.slug)} className={cn(cardLink, "shadow-xs")}>
       <ImageSlot src={product.image} alt="" dimmed={soldOut} className="h-31" />
       <div className="flex flex-col gap-0.5 p-3">
         <h3 className="truncate type-label-medium text-card-foreground">{product.name}</h3>

@@ -1,15 +1,16 @@
-// Cloudflare Workers deployment for the Store example app (examples/store-home).
-// The Worker only serves static files: `wrangler deploy` runs build.command, then uploads
-// examples/store-home/dist. SPA mode sends unknown paths (/checkout, /product/…) to index.html.
+// Cloudflare Workers deployment for the combined example app (examples/inventory-dashboard):
+// Inventory back office at /, Shwe Mart store at /store. The Worker only serves static files:
+// `wrangler deploy` runs build.command, then uploads examples/inventory-dashboard/dist.
+// SPA mode sends every path (/items, /store/checkout, /store/product/…) to index.html.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "storehome",
   "compatibility_date": "2026-12-01",
   "build": {
-    "command": "pnpm run example:store:build"
+    "command": "pnpm run example:dashboard:build"
   },
   "assets": {
-    "directory": "./examples/store-home/dist",
+    "directory": "./examples/inventory-dashboard/dist",
     "not_found_handling": "single-page-application"
   }
 }

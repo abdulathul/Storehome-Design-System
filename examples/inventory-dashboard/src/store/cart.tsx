@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { catalog, type CatalogItem } from "../../shared/catalog";
+import { catalog, type CatalogItem } from "../../../shared/catalog";
 
 /** Orders at or above this subtotal ship free (matches the announcement bar). */
 export const FREE_DELIVERY_MIN = 30_000;

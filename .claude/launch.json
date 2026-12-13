@@ -17,14 +17,6 @@
         "example:dashboard"
       ],
       "port": 5180
-    },
-    {
-      "name": "store-home",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "example:store"
-      ],
-      "port": 5181
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { dashboardFixture } from "../inventory-dashboard/src/data/dashboard";
-import { storeHomeData } from "../store-home/src/data/store";
+import { storeHomeData } from "../inventory-dashboard/src/store/data/store";
 import { catalog, groupCounts, lowStockItems, stockStatus } from "./catalog";
 
 describe("Inventory ↔ Store share one catalogue", () => {

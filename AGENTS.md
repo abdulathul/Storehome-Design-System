@@ -178,7 +178,7 @@ pnpm docs:agents   # regenerate AGENTS.md from this file (run after editing CLAU
 pnpm check        # everything CI runs (CI also runs pnpm build, build-storybook and checks dist/ is unchanged)
 
 pnpm vitest run src/components/button                 # one folder or file
-pnpm vitest run examples/store-home -t "Checkout"     # tests whose name matches
+pnpm vitest run examples/inventory-dashboard/src/store -t "Checkout"   # tests whose name matches
 ```
 
 - **`dist/` is committed** (apps install straight from GitHub). CI fails with `git diff --exit-code -- dist`
@@ -210,29 +210,34 @@ pnpm vitest run examples/store-home -t "Checkout"     # tests whose name matches
 2. `pnpm tokens` to regenerate the CSS, then look at Storybook in light and dark.
 3. `pnpm check`, commit with a message that lists what changed.
 
-### Example apps (`examples/`)
-Full screens built from the Figma file using only this library — the reference for composing it,
-and the seed of `@betterone/product`. Not published in the package.
+### Example app (`examples/inventory-dashboard`)
+One app with full screens built from the Figma file using only this library — the reference for
+composing it, and the seed of `@betterone/product`. Not published in the package. It holds the
+Inventory back office at `/` and the Shwe Mart store at `/store` (store code in `src/store/`).
 
 ```bash
-pnpm example:dashboard   # Inventory back office, http://localhost:5180
-pnpm example:store       # Shwe Mart storefront,  http://localhost:5181
+pnpm example:dashboard         # http://localhost:5180 (Inventory at /, Store at /store)
+pnpm example:dashboard:build   # examples/inventory-dashboard/dist
+pnpm deploy                    # wrangler deploy (Cloudflare Worker "storehome", see wrangler.jsonc)
 ```
 
-- Each app imports `@betterone/ui` by name; the alias points at `src/` (each app's `vite.config.ts`,
+- The app imports `@betterone/ui` by name; the alias points at `src/` (its `vite.config.ts`,
   the root `tsconfig.json` paths, and `test.alias` in the root `vite.config.ts`), so library edits
-  show up live. Each app's `src/index.css` scans `src/components` etc. the way a consuming app would.
-- `examples/shared/catalog.ts` is the one product/stock source both apps read (one `stockStatus`
-  rule); `examples/shared/links.ts` holds cross-app URLs (`VITE_STORE_URL`, `VITE_INVENTORY_URL`).
-  `examples/shared/catalog.test.ts` fails if the apps stop agreeing.
-- Routing is by `window.location.pathname` in each `App.tsx` with plain `<a href>` links (Vite serves
-  `index.html` for every path). Inventory: `/`, `/items?item=SKU`, `/orders`, `/orders/checkout`
-  (POS steps use `history.pushState`). Store: `/`, `/checkout` (cart in `localStorage`).
+  show up live. Its `src/index.css` scans `src/components` etc. the way a consuming app would.
+- `examples/shared/catalog.ts` is the one product/stock source Inventory and Store read (one
+  `stockStatus` rule); `examples/shared/links.ts` holds every address that links the two sections
+  (`STORE_URL`, `storeProductUrl`, `isStorePath` …) — never hard-code `/store…` paths.
+  `examples/shared/catalog.test.ts` fails if the sections stop agreeing.
+- Routing is by `window.location.pathname` in `App.tsx` with plain `<a href>` links (Vite in dev and
+  Cloudflare's single-page-app mode serve `index.html` for every path). Inventory: `/`,
+  `/items?item=SKU`, `/orders`, `/orders/checkout` (POS steps use `history.pushState`), `/website`.
+  Store (`src/store/StoreApp.tsx`): `/store`, `/store/checkout` (cart in `localStorage`).
 - Data and saves are mocks (`fetchDashboard`, `saveItem`, `completeSale`, `submitOrder`) — swap for real APIs.
 - Feedback (`examples/shared/feedback.tsx`, in the Inventory top bar, POS "⋯" menu and Store footer)
   POSTs JSON to `VITE_FEEDBACK_URL` (2xx = received). Unset: dev logs the report to the console;
   production builds hide the button.
-- Product pieces (KPI card, POS item card, cart panel…) live in each app's `components/`; Figma marks
+- Product pieces (KPI card, POS item card, cart panel…) live in the app's `components/` and
+  `store/components/`; Figma marks
   them "Part of @betterone/product". Don't add them to `src/` unless asked.
 
 ### Never

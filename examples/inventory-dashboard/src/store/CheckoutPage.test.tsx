@@ -96,7 +96,7 @@ describe("Checkout", () => {
     renderCheckout({}, []);
     expect(screen.getByText("Your cart is empty.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Place order" })).toBeDisabled();
-    expect(screen.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Continue shopping" })).toHaveAttribute("href", "/store");
   });
 
   it("phone rule accepts Myanmar mobiles only", () => {

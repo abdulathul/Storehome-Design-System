@@ -15,6 +15,7 @@ import {
 } from "@betterone/ui";
 import { Icon } from "@betterone/ui/icons";
 import type { NavLink } from "../data/store";
+import { STORE_CHECKOUT_URL, STORE_SEARCH_URL, STORE_URL } from "../../../../shared/links";
 
 /** Thin message bar above the header (Figma: Molecules/Announcement Bar). */
 export function AnnouncementBar({ children }: { children: string }) {
@@ -28,7 +29,7 @@ export function AnnouncementBar({ children }: { children: string }) {
 /** Store logo + name, links home. */
 export function StoreBrand({ name, className }: { name: string; className?: string }) {
   return (
-    <a href="/" className={cn("flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-ring", className)}>
+    <a href={STORE_URL} className={cn("flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-ring", className)}>
       <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground">
         <Icon name="storefront" size="md" />
       </span>
@@ -63,7 +64,7 @@ function SearchForm({ onSearch, className, shortcut }: { onSearch?: (query: stri
   };
 
   return (
-    <form role="search" action="/search" onSubmit={submit} className={cn("relative", className)}>
+    <form role="search" action={STORE_SEARCH_URL} onSubmit={submit} className={cn("relative", className)}>
       <Label htmlFor={id} className="sr-only">
         Search products
       </Label>
@@ -116,7 +117,7 @@ export interface StoreHeaderProps {
  * Storefront header (Figma: Organisms/Store Header): logo, page links, search and cart.
  * Below 768px the links move into a left Sheet and search gets its own full-width row.
  */
-export function StoreHeader({ storeName, nav, cartCount = 0, cartHref = "/checkout", onSearch }: StoreHeaderProps) {
+export function StoreHeader({ storeName, nav, cartCount = 0, cartHref = STORE_CHECKOUT_URL, onSearch }: StoreHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const cartLabel = cartCount > 0 ? `Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}` : "Cart, empty";
 

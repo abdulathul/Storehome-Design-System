@@ -1,15 +1,21 @@
 /**
- * Where each app lives, so they can link to each other. Set `VITE_STORE_URL` and
- * `VITE_INVENTORY_URL` per deployment (e.g. https://shop.example.com, https://admin.example.com);
- * the defaults are the local dev servers (`pnpm example:store`, `pnpm example:dashboard`).
+ * Addresses inside the combined example app (examples/inventory-dashboard): the Inventory back
+ * office lives at `/`, the Shwe Mart store under `/store`. Every link between the two goes through
+ * here, so moving a section means changing one line.
  */
-const env = import.meta.env as Record<string, string | undefined>;
+export const INVENTORY_URL = "/";
+export const STORE_URL = "/store";
+export const STORE_CHECKOUT_URL = `${STORE_URL}/checkout`;
+export const STORE_SEARCH_URL = `${STORE_URL}/search`;
 
-export const STORE_URL = (env.VITE_STORE_URL ?? "http://localhost:5181").replace(/\/$/, "");
-export const INVENTORY_URL = (env.VITE_INVENTORY_URL ?? "http://localhost:5180").replace(/\/$/, "");
+/** True when a path belongs to the store section. */
+export const isStorePath = (path: string) => path === STORE_URL || path.startsWith(`${STORE_URL}/`);
 
 /** A product's page in the Store. */
 export const storeProductUrl = (slug: string) => `${STORE_URL}/product/${slug}`;
 
+/** Store search results. */
+export const storeSearchUrl = (q: string) => `${STORE_SEARCH_URL}?q=${encodeURIComponent(q)}`;
+
 /** The Inventory items list, filtered to one product code. */
-export const inventoryItemUrl = (sku: string) => `${INVENTORY_URL}/items?q=${encodeURIComponent(sku)}`;
+export const inventoryItemUrl = (sku: string) => `/items?q=${encodeURIComponent(sku)}`;

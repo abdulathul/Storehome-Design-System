@@ -4,7 +4,7 @@ import { axe } from "vitest-axe";
 import { ThemeProvider, Toaster } from "@betterone/ui";
 import { FeedbackButton, createFeedbackSender, defaultFeedbackSender, mockFeedbackSender, type FeedbackReport } from "./feedback";
 import { AppShell } from "../inventory-dashboard/src/components/AppShell";
-import { StoreFooter } from "../store-home/src/components/StoreSections";
+import { StoreFooter } from "../inventory-dashboard/src/store/components/StoreSections";
 import { PosTopbar } from "../inventory-dashboard/src/components/pos/PosTopbar";
 
 function renderButton(send: (r: FeedbackReport) => Promise<void>) {

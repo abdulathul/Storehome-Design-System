@@ -2,7 +2,8 @@ import { useId } from "react";
 import { Button, Card, IconButton, RadioGroup, RadioGroupItem, Spinner, cn } from "@betterone/ui";
 import { Icon, type IconName } from "@betterone/ui/icons";
 import { useCart, FREE_DELIVERY_MIN, type CartLine } from "../cart";
-import { formatKs } from "../lib/format";
+import { formatKs } from "../../lib/format";
+import { STORE_URL } from "../../../../shared/links";
 
 /*
  * Checkout building blocks from the Figma Store app (Molecules/Radio Card, Molecules/Order Timeline,
@@ -135,7 +136,7 @@ export function OrderSummary({ formId, submitting, disabled }: { formId: string;
         <div className="flex flex-col items-start gap-3 py-3">
           <p className="type-body-small text-muted-foreground">Your cart is empty.</p>
           <Button variant="outline" asChild>
-            <a href="/">Continue shopping</a>
+            <a href={STORE_URL}>Continue shopping</a>
           </Button>
         </div>
       ) : (
