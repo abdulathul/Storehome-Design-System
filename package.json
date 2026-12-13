@@ -55,7 +55,8 @@
     "prepare": "npm run build",
     "docs:agents": "tsx scripts/sync-agent-docs.ts",
     "docs:agents:check": "tsx scripts/sync-agent-docs.ts --check",
-    "check": "pnpm tokens:check && pnpm docs:agents:check && pnpm typecheck && pnpm lint && pnpm test && pnpm figma:parse"
+    "check": "pnpm tokens:check && pnpm docs:agents:check && pnpm typecheck && pnpm lint && pnpm test && pnpm figma:parse",
+    "deploy:store": "wrangler deploy"
   },
   "peerDependencies": {
     "react": ">=18.2.0",
@@ -105,7 +106,8 @@
     "vite": "8.4.0",
     "vite-plugin-dts": "5.1.2",
     "vitest": "5.1.2",
-    "vitest-axe": "0.1.0"
+    "vitest-axe": "0.1.0",
+    "wrangler": "4.173.1"
   },
   "keywords": [
     "design-system",
