@@ -6,3 +6,5 @@ storybook-static/
 coverage/
 dist/**/*.map
 examples/*/dist
+examples/**/figures/**/preview/
+examples/**/figures/**/shots/

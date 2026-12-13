@@ -92,6 +92,13 @@ function NavContent({ currentPath, onNavigate }: { currentPath: string; onNaviga
           <SidebarGroupLabel>Storefront</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
+              <SidebarMenuButton asChild icon={<Icon name="list-bullets" />} active={currentPath === "/website"}>
+                <a href="/website" onClick={onNavigate}>
+                  Website
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton asChild icon={<Icon name="storefront" />} count={<Icon name="arrow-square-out" />}>
                 <a href={STORE_URL} target="_blank" rel="noreferrer" onClick={onNavigate}>
                   View store<span className="sr-only"> (opens in a new tab)</span>

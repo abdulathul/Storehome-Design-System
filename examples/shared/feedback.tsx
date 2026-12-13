@@ -193,7 +193,7 @@ export function FeedbackDialog({ open, onOpenChange, app, send }: FeedbackDialog
           </Field>
 
           <Field label="Email (optional)" hint="Only if you'd like a reply." error={errors.email}>
-            <Input ref={emailRef} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input ref={emailRef} type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
           </Field>
 
           <div className="flex items-start gap-2">

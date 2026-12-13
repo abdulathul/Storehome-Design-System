@@ -4,9 +4,13 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "storybook-static", "node_modules", "examples/*/dist"] },
+  { ignores: ["dist", "storybook-static", "node_modules", "examples/*/dist", "examples/shared/anatomy-kit", "**/*.generated.mjs", "**/preview/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ["examples/**/*.mjs"],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },

@@ -4,6 +4,7 @@ import { AppShell } from "./components/AppShell";
 import { DashboardPage, type DashboardState } from "./DashboardPage";
 import { ItemsPage, itemDetailHref } from "./ItemsPage";
 import { PosPage } from "./PosPage";
+import { WebsitePage } from "./WebsitePage";
 import { fetchDashboard, type StockItem } from "./data/dashboard";
 import type { ItemAction } from "./components/StockTableCard";
 import type { ItemEdit } from "./components/ItemDetailSheet";
@@ -95,6 +96,10 @@ export function App() {
               setSold((s) => lines.reduce((acc, l) => ({ ...acc, [l.sku]: (acc[l.sku] ?? 0) + l.qty }), s))
             }
           />
+        ) : path === "/website" ? (
+          <AppShell currentPath="/website" breadcrumb={[{ label: "Inventory", href: "/items" }, { label: "Website" }]} unreadNotifications={3}>
+            <WebsitePage />
+          </AppShell>
         ) : path === "/items" ? (
           <AppShell
             currentPath="/items"

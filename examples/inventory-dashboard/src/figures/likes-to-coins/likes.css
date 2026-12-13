@@ -1,0 +1,41 @@
+/* Likes → coins: the one accent. Everything else is the kit's monochrome (anatomy-kit/iso.css).
+ * The accent is the design system's `warning` token (orange in light, amber in dark); the fallback
+ * only applies on the standalone preview page, which has no design-system tokens. */
+.iso-figure:has(.lk-stage),
+.iso .lk-stage {
+  --lk-accent: var(--warning, #fe9a00);
+}
+
+/* Orange solids: the threshold ring, coins, and eligible hearts once the sensor has read them. */
+.lk-accent > .iso-fill,
+.lk-token[data-accent] .iso-fill { fill: color-mix(in oklab, var(--lk-accent) 46%, var(--anatomy-paper)); }
+.lk-accent > .iso-top,
+.lk-token[data-accent] .iso-top { fill: color-mix(in oklab, var(--lk-accent) 82%, var(--anatomy-paper)); }
+.lk-accent > .iso-shade[data-shade="0"],
+.lk-token[data-accent] .iso-shade[data-shade="0"] { fill: color-mix(in oklab, var(--lk-accent) 50%, var(--anatomy-paper)); }
+.lk-accent > .iso-shade[data-shade="1"],
+.lk-token[data-accent] .iso-shade[data-shade="1"] { fill: color-mix(in oklab, var(--lk-accent) 56%, var(--anatomy-paper)); }
+.lk-accent > .iso-shade[data-shade="2"],
+.lk-token[data-accent] .iso-shade[data-shade="2"] { fill: color-mix(in oklab, var(--lk-accent) 62%, var(--anatomy-paper)); }
+.lk-accent > .iso-shade[data-shade="3"],
+.lk-token[data-accent] .iso-shade[data-shade="3"] { fill: color-mix(in oklab, var(--lk-accent) 68%, var(--anatomy-paper)); }
+.lk-accent > .iso-line,
+.lk-token[data-accent] .iso-line { stroke: var(--lk-accent); }
+
+/* A heart crossfades when the sensor reads it, and back to grey when its stack expires. */
+.lk-token .iso-solid > path { transition: fill 450ms ease, stroke 450ms ease; }
+
+/* The sensor lens flashes as a heart passes under it. */
+.lk-stage [data-part="lens"] { transition: stroke 200ms ease; }
+.lk-stage [data-part="lens"][data-on] { stroke: var(--anatomy-hi); }
+
+/* Legend swatch for the accent. */
+.iso-figure:has(.lk-stage) .iso-swatch[data-mark="lit"] path { stroke: var(--lk-accent); }
+
+.lk-stage { outline: none; cursor: pointer; touch-action: pan-y; }
+.lk-stage:focus-visible { outline: 1px solid var(--anatomy-muted); outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-token .iso-solid > path,
+  .lk-stage [data-part="lens"] { transition: none; }
+}

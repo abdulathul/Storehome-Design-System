@@ -3,3 +3,5 @@ storybook-static
 pnpm-lock.yaml
 tokens/figma-variables.json
 examples/*/dist
+examples/shared/anatomy-kit
+**/*.generated.mjs
