@@ -185,6 +185,10 @@ pnpm vitest run examples/inventory-dashboard/src/store -t "Checkout"   # tests w
   if `src/` changed without `pnpm build`. Example apps are not part of `dist/`.
 - Test setup lives in `src/test/setup.ts` (jest-dom, vitest-axe matchers, jsdom stubs for Radix).
   Stories are not run as tests; `.storybook/preview.tsx` switches `data-theme` for light/dark.
+- **Theme Playground** (Storybook → Layout & Navigation → Playground, code in `src/stories/playground/`):
+  pick style, accent, base, radius, density and font, then copy CSS that overrides the tokens. Paste it
+  after `styles.css`/`theme.css` in the app. Default values are read from `tokens/figma-variables.json`;
+  options live in `theme.ts`, and its test checks every accent × base for WCAG AA. Storybook only, not exported.
 - When an open `Dialog`/`Sheet` hides the page from assistive tech, query behind it with
   `{ hidden: true }`. `IconButton asChild` slots the *icon*, so it can't wrap a link — use
   `Button asChild` with `size-control-md px-0` for icon-only links.
