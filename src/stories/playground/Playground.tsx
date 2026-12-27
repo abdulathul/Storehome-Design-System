@@ -100,16 +100,16 @@ function Header({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-center justify-between gap-2 type-body-small text-muted-foreground">{children}</div>;
 }
 
+export interface PlaygroundProps {
+  /** The page's theme. Storybook owns it, so this page and the toolbar always agree. */
+  mode: Mode;
+  onModeChange: (mode: Mode) => void;
+}
+
 /** Pick a theme on the left, see every component change on the right, then copy the CSS. */
-export function Playground({ toolbarMode = "dark" }: { toolbarMode?: Mode }) {
+export function Playground({ mode, onModeChange }: PlaygroundProps) {
   const [settings, setSettings] = useState<ThemeSettings>(defaultSettings);
-  const [mode, setMode] = useState<Mode>(toolbarMode);
-  // Switching the Storybook toolbar theme moves the preview too.
-  const [lastToolbarMode, setLastToolbarMode] = useState(toolbarMode);
-  if (toolbarMode !== lastToolbarMode) {
-    setLastToolbarMode(toolbarMode);
-    setMode(toolbarMode);
-  }
+  const otherMode: Mode = mode === "light" ? "dark" : "light";
 
   const set = <K extends keyof ThemeSettings>(key: K) => (value: ThemeSettings[K]) =>
     setSettings((current) => ({ ...current, [key]: value }));
@@ -129,7 +129,7 @@ export function Playground({ toolbarMode = "dark" }: { toolbarMode?: Mode }) {
         <Options label="Radius" value={settings.radius} options={radii} onChange={set("radius")} />
         <Options label="Density" hint="Desktop only. Touch screens keep 44px targets." value={settings.density} options={densities} onChange={set("density")} />
         <Options label="Font" value={settings.font} options={fonts} onChange={set("font")} />
-        <Options label="Mode" hint="Preview only. The CSS always includes both." value={mode} options={modes} onChange={setMode} />
+        <Options label="Mode" hint="The CSS always includes both." value={mode} options={modes} onChange={onModeChange} />
         <div className="-mx-6 mt-auto -mb-6 flex flex-col gap-2 border-t border-border bg-background px-6 py-4 lg:sticky lg:-bottom-6">
           <CopyCss css={themeCss(settings)} />
           <div className="grid grid-cols-2 gap-2">
@@ -142,7 +142,9 @@ export function Playground({ toolbarMode = "dark" }: { toolbarMode?: Mode }) {
       <main className="flex min-w-0 flex-1 flex-col gap-3 p-6">
         <Header>
           <p aria-live="polite">{describe(settings)}</p>
-          <p className="flex items-center gap-1.5"><Icon name={mode === "light" ? "sun" : "moon"} />{modes[mode].label}</p>
+          <Button variant="outline" size="sm" leadingIcon={<Icon name={otherMode === "light" ? "sun" : "moon"} />} onClick={() => onModeChange(otherMode)}>
+            {modes[otherMode].label} mode
+          </Button>
         </Header>
         <div data-playground-preview data-theme={mode} className="@container rounded-xl border border-border bg-background p-6 font-sans text-foreground">
           <PreviewBoard />

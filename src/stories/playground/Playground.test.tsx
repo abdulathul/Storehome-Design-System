@@ -3,11 +3,17 @@ import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import { axe } from "vitest-axe";
 import { describe, expect, it, vi } from "vitest";
-import { Playground } from "./Playground";
+import { useState } from "react";
+import { Playground as PlaygroundPage } from "./Playground";
 import {
   accents, bases, colorTokens, defaultSettings, matchingStyle, shuffle, styles, themeCss,
   type Accent, type Base, type Mode,
 } from "./theme";
+
+function Playground() {
+  const [mode, setMode] = useState<Mode>("dark");
+  return <PlaygroundPage mode={mode} onModeChange={setMode} />;
+}
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -102,10 +108,16 @@ describe("Playground", () => {
     expect(await screen.findByRole("textbox", { name: "Theme CSS" })).toHaveValue(themeCss(styles.haileng.settings));
   });
 
-  it("follows the Storybook toolbar theme", () => {
-    const { rerender } = render(<Playground toolbarMode="dark" />);
-    rerender(<Playground toolbarMode="light" />);
+  it("switches between dark and light, keeping the picked theme", async () => {
+    const user = userEvent.setup();
+    render(<Playground />);
+    await user.click(option("Accent", "Rose"));
+    await user.click(screen.getByRole("button", { name: "Light mode" }));
     expect(option("Mode", "Light")).toBeChecked();
+    expect(css()).toContain("--primary: #e11d48");
+    await user.click(screen.getByRole("button", { name: "Dark mode" }));
+    expect(option("Mode", "Dark")).toBeChecked();
+    expect(css()).toContain("--primary: #fb7185");
   });
 
   it("has no accessibility violations", async () => {
